@@ -1,0 +1,228 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Neon Theme - Primary backgrounds */
+    --background: 220 20% 6%;
+    --background-deep: 220 20% 4%;
+    --background-slate: 220 15% 8%;
+    --background-midnight: 220 12% 11%;
+    
+    --foreground: 210 40% 98%;
+    
+    /* Card surfaces with glass effect */
+    --card: 220 15% 8%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 220 15% 8%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Neon Blue Primary */
+    --primary: 203 100% 65%;
+    --primary-foreground: 220 20% 6%;
+    
+    /* Secondary - Purple */
+    --secondary: 263 100% 71%;
+    --secondary-foreground: 220 20% 6%;
+    
+    /* Muted states */
+    --muted: 220 12% 15%;
+    --muted-foreground: 215 20% 55%;
+    
+    /* Accent - Cyan */
+    --accent: 172 98% 63%;
+    --accent-foreground: 220 20% 6%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    /* Borders & inputs */
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 203 100% 65%;
+    
+    --radius: 0.75rem;
+    
+    /* Neon color values for direct use */
+    --neon-blue: 203 100% 65%;
+    --neon-purple: 263 100% 71%;
+    --neon-cyan: 172 98% 63%;
+    
+    /* Glass effect */
+    --glass-bg: 0 0% 100% / 0.05;
+    --glass-border: 0 0% 100% / 0.1;
+    
+    /* Sidebar */
+    --sidebar-background: 220 15% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 203 100% 65%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 12% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 203 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, hsl(220 20% 4%) 0%, hsl(220 15% 8%) 50%, hsl(220 12% 11%) 100%);
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass Panel */
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Neon glow effects */
+  .neon-glow-blue {
+    box-shadow: 0 0 20px rgba(75, 175, 255, 0.3), 0 0 40px rgba(75, 175, 255, 0.1);
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 0 0 20px rgba(165, 108, 255, 0.3), 0 0 40px rgba(165, 108, 255, 0.1);
+  }
+  
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px rgba(79, 244, 230, 0.3), 0 0 40px rgba(79, 244, 230, 0.1);
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #4BAFFF 0%, #A56CFF 50%, #4FF4E6 100%);
+  }
+  
+  /* Gradient border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(135deg, hsl(220 15% 8%) 0%, hsl(220 12% 11%) 100%);
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #4BAFFF 0%, #A56CFF 50%, #4FF4E6 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  
+  /* Animated background blob */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: blob-float 20s ease-in-out infinite;
+  }
+  
+  .blob-blue {
+    background: #4BAFFF;
+  }
+  
+  .blob-purple {
+    background: #A56CFF;
+  }
+  
+  .blob-cyan {
+    background: #4FF4E6;
+  }
+  
+  @keyframes blob-float {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    50% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    75% {
+      transform: translate(50px, 30px) scale(1.05);
+    }
+  }
+  
+  /* Neon button hover */
+  .neon-button {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+  
+  .neon-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #4BAFFF 0%, #A56CFF 50%, #4FF4E6 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .neon-button:hover::before {
+    opacity: 0.1;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(220 15% 8%);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(220 15% 20%);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 15% 30%);
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
